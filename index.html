@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#101116">
-<meta name="description" content="MYdesignTool 的 After Effects 工具下载入口：Ae-ToolKit、AE Locale Bridge、MY Stroke 和 Starfield。">
+<meta name="description" content="MYdesignTool 的 After Effects 工具下载入口：Ae-ToolKit、AE Locale Bridge、MY Stroke 和 Starfield，以及可直接下载的 AE 小脚本。">
 <title>MYdesignTool · After Effects 工具集</title>
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css">
@@ -14,14 +14,14 @@
 <a class="skip" href="#tools">跳到工具列表</a>
 <header class="wrap top" id="top">
   <a class="brand" href="#top"><span class="mark" aria-hidden="true">M</span><span>MYdesignTool</span></a>
-  <nav aria-label="主导航"><a href="#tools">工具列表</a><a href="https://github.com/MYdesignTool">GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.13em"><path d="M3.5 12.5 12.5 3.5m-6 0h6v6"/></svg></a></nav>
+  <nav aria-label="主导航"><a href="#tools">工具列表</a><a href="#scripts">小脚本</a><a href="https://github.com/MYdesignTool">GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.13em"><path d="M3.5 12.5 12.5 3.5m-6 0h6v6"/></svg></a></nav>
 </header>
 <main class="wrap">
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-copy">
     <p class="eyebrow"><span></span> MOTION DESIGN TOOLBOX</p>
     <h1 id="hero-title">After Effects<br><em>工具集</em></h1>
-    <p class="intro">从日常操作到原生效果，四款工具，一个入口。安装包来自各项目的 GitHub Releases。</p>
+    <p class="intro">从日常操作到原生效果，四款工具和一组即用小脚本。工具安装包来自各项目的 GitHub Releases。</p>
     <a class="button hero-button" href="#tools">浏览工具 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.13em"><path d="M8 3v10m-4-4 4 4 4-4"/></svg></a>
   </div>
   <div class="hero-art" aria-hidden="true"><img src="./assets/hero.webp" alt="" fetchpriority="high"><span class="art-index">FIG. 01 / ORBITAL STUDY</span></div>
@@ -59,6 +59,25 @@
       <p class="desc">面向 After Effects 的节点式粒子插件。已公开项目仓库，暂未在 GitHub Releases 上提供安装包。</p>
       <p class="platform">暂无公开下载</p>
       <div class="actions"><a class="button outline" href="https://github.com/MYdesignTool/Starfield" target="_blank" rel="noopener">查看项目 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.13em"><path d="M3.5 12.5 12.5 3.5m-6 0h6v6"/></svg></a></div>
+    </article>
+  </div>
+</section>
+<section class="catalog scripts" id="scripts" aria-labelledby="scripts-title">
+  <header class="catalog-head">
+    <div><p class="eyebrow muted">SCRIPT LIBRARY / JSX</p><h2 id="scripts-title">AE 小脚本</h2></div>
+    <p class="catalog-note">单文件脚本，直接下载，无需前往发布页。</p>
+  </header>
+  <div class="grid">
+    <article class="tool">
+      <div class="tool-top">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4m-4 8h4m10-8h4m-4 8h4M12 4v2m0 5v2m0 5v2"/></svg></div>
+        <span class="pill">JSX</span>
+      </div>
+      <p class="category">文字工具</p><h3>AE 文字拆分</h3>
+      <p class="desc">把选中的文本层按字、词或行拆成独立图层，保留原层。默认保留逐字动画所需的完整源文本。</p>
+      <p class="platform">ScriptUI 面板 · 自动换行建议 AE 24.3+</p>
+      <div class="actions"><a class="button" href="./scripts/AE_Text_Split.jsx" download="AE_Text_Split.jsx">下载 JSX <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m-3-3 3 3 3-3M3 13h10"/></svg></a></div>
+      <p class="script-help">临时使用：文件 → 脚本 → 运行脚本文件。需停靠时，放入 <code>Scripts/ScriptUI Panels</code> 后重启 AE，从「窗口」打开。</p>
     </article>
   </div>
 </section>
