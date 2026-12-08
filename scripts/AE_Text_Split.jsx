@@ -1,28 +1,35 @@
 ﻿// AE Text Split — standalone ExtendScript, no plug-ins or network required.
-// Install in Scripts/ScriptUI Panels, or run as a floating palette. AE 24.3+ recommended.
+// Install in Scripts/ScriptUI Panels, or run as a floating palette. AE 2023 (23.x) or newer.
 (function (host) {
     function source(layer) {
         var group = layer.property("ADBE Text Properties");
         return group && group.property("ADBE Text Document");
     }
 
+    function hasComposedLines(doc) {
+        return typeof doc.composedLineRange === "function" &&
+            typeof doc.composedLineCount === "number";
+    }
+
+    function manualLineRanges(s) {
+        var ranges = [], m, start = 0;
+        var breaks = /\r\n|[\r\n\x03\x0B\u2028\u2029]/g;
+        while ((m = breaks.exec(s)) !== null) {
+            ranges.push([start, m.index]);
+            start = breaks.lastIndex;
+        }
+        ranges.push([start, s.length]);
+        return ranges;
+    }
+
     function lineRanges(doc) {
-        var ranges = [], s = doc.text, i, r, m, start = 0;
-        if (typeof doc.composedLineRange === "function") {
-            for (i = 0; i < doc.composedLineCount; i++) {
-                r = doc.composedLineRange(i, i + 1);
-                var end = r.characterEnd;
-                while (end > r.characterStart && /[\r\n\x03\x0B\u2028\u2029]/.test(s.charAt(end - 1))) end--;
-                ranges.push([r.characterStart, end]);
-            }
-        } else {
-            if (doc.boxText) throw new Error("段落文本需要 AE 2024 的 24.3 或更新版本。");
-            var breaks = /\r\n|[\r\n\x03\x0B\u2028\u2029]/g;
-            while ((m = breaks.exec(s)) !== null) {
-                ranges.push([start, m.index]);
-                start = breaks.lastIndex;
-            }
-            ranges.push([start, s.length]);
+        var ranges = [], s = doc.text, i, r, end;
+        if (!hasComposedLines(doc)) return manualLineRanges(s);
+        for (i = 0; i < doc.composedLineCount; i++) {
+            r = doc.composedLineRange(i, i + 1);
+            end = r.characterEnd;
+            while (end > r.characterStart && /[\r\n\x03\x0B\u2028\u2029]/.test(s.charAt(end - 1))) end--;
+            ranges.push([r.characterStart, end]);
         }
         return ranges;
     }
@@ -155,6 +162,10 @@
             d.direction === ParagraphDirection.DIRECTION_RIGHT_TO_LEFT)) {
             throw new Error("此版本只处理横排、从左到右的文本。");
         }
+        // Before 24.3 AE does not expose the character offsets of wrapped box text.
+        // Do not guess placement or flatten the source to point text.
+        if (d.boxText && !hasComposedLines(d))
+            throw new Error("此 AE 版本无法准确重排可编辑的段落副本。请勾选「保留完整文字动画」，或改用点文本。");
         var lines = lineRanges(d), original = d.baselineLocs;
         var probe = null, out = [], enabled = layer.enabled;
         var i, j, rr, units, unit, child, base, own, dx, cp, childText, x, y;
@@ -249,22 +260,44 @@
         return expression + "(textIndex > " + m[1] + " && textIndex <= " + m[2] + " ? 0 : 100);";
     }
 
-    function preserveSplit(comp, layer, mode) {
+    function preservedPlan(d, mode) {
+        var s = d.text, lines = lineRanges(d), units = [], nativeLines = false;
+        var legacyBoxLines = mode === 2 && d.boxText && !hasComposedLines(d);
+        var line, i, j, rows, count, hasBlank = false;
+        for (i = 0; i < lines.length; i++) {
+            line = pieces(s, lines[i][0], lines[i][1], mode);
+            if (!line.length) hasBlank = true;
+            for (j = 0; j < line.length; j++) units.push(line[j]);
+        }
+        if (legacyBoxLines) {
+            // AE's expression selector can address composed lines even on old hosts.
+            // When blank rows make their ordinal ambiguous, keep whole manual lines
+            // via the character selector instead of guessing visual row indices.
+            rows = d.baselineLocs;
+            count = rows && rows.length % 4 === 0 ? rows.length / 4 : 0;
+            if (!count || count < lines.length) hasBlank = true;
+            for (i = 0; i < count; i++) if (!baseline(rows, i)) hasBlank = true;
+            if (!hasBlank) {
+                nativeLines = true;
+                units = [];
+                for (i = 0; i < count; i++) units.push(null);
+            }
+        } else {
+            nativeLines = mode === 2 && !hasBlank && units.length === lines.length;
+        }
+        return {units:units, nativeLines:nativeLines, manualFallback:legacyBoxLines && !nativeLines};
+    }
+
+    function preserveSplit(comp, layer, mode, notes) {
         var prop = source(layer), d = prop.valueAtTime(comp.time, false);
         var s = d.text;
         if (!/[^\s\u200B\u3000]/.test(s)) return [];
         if (layer.locked) throw new Error("图层已锁定。");
         if (layer.isTrackMatte || layer.hasTrackMatte) throw new Error("不拆分轨道遮罩及使用轨道遮罩的图层。");
         checkOriginal(layer);
-        var lines = lineRanges(d), maps = [], units = [], line, i, j;
-        for (i = 0; i < lines.length; i++) {
-            line = pieces(s, lines[i][0], lines[i][1], mode);
-            for (j = 0; j < line.length; j++) units.push(line[j]);
-        }
+        var plan = preservedPlan(d, mode), maps = [], units = plan.units, i;
         if (!units.length) return [];
-        // Let AE select its own visually composed lines when each one has text.
-        // With blank lines, use the character map to avoid differences in blank-line numbering.
-        var nativeLines = mode === 2 && units.length === lines.length;
+        var nativeLines = plan.nativeLines;
         if (!nativeLines) {
             for (i = 0; i < 3; i++) maps.push(indexMap(s, i, false, false));
             if (s.indexOf("\u200B") !== -1)
@@ -280,7 +313,8 @@
                 copy.enabled = false;
                 copy.moveToEnd();
                 copy.name = originalName + " [" + (i + 1) + "] " +
-                    s.substring(units[i][0], units[i][1]).replace(/^\s+|\s+$/g, "").substring(0, 55);
+                    (units[i] ? s.substring(units[i][0], units[i][1])
+                        .replace(/^\s+|\s+$/g, "").substring(0, 55) : "第 " + (i + 1) + " 行");
                 selectors = copiedAnimator(copy, maskName, "ADBE Text Opacity", 0);
                 selector = selectors.addProperty("ADBE Text Expressible Selector");
                 basedOn = selector.property("ADBE Text Range Type2");
@@ -297,8 +331,10 @@
             for (i = 0; i < out.length; i++) {
                 out[i].moveBefore(layer);
                 out[i].enabled = enabled;
+                if (layer.solo) out[i].solo = true;
             }
             layer.enabled = false;
+            if (plan.manualFallback && notes) notes.manualLines = true;
             return out;
         } catch (e) {
             for (i = out.length - 1; i >= 0; i--) out[i].remove();
@@ -318,7 +354,7 @@
     var byLine = buttons.add("button", undefined, "按行");
     byCharacter.helpTip = "每个非空白字符生成一层。";
     byWord.helpTip = "按空白或零宽空格分组，不自动识别中文或泰语词语。";
-    byLine.helpTip = "每行生成一层；AE 24.3+ 支持段落文本的自动换行。";
+    byLine.helpTip = "点文本按行拆分。AE 23.x–24.2 的段落文本使用保留模式，遇到空行或无法确定视觉行时按手动换行分组。";
     var status = ui.add("statictext", undefined, "选中文本层，然后选择拆分方式。", {multiline:true});
     status.preferredSize = [245, 38];
     var keep = ui.add("checkbox", undefined, "保留完整文字动画");
@@ -335,14 +371,14 @@
         var selected = comp.selectedLayers, layers = [], i, j, batch;
         for (i = 0; i < selected.length; i++) if (selected[i] instanceof TextLayer) layers.push(selected[i]);
         if (!layers.length) { message("请在时间轴上选中文本层。"); return; }
-        var errors = [], created = [], skipped = 0, dynamic = false;
+        var errors = [], created = [], skipped = 0, dynamic = false, notes = {};
         app.beginUndoGroup("Split Text Layers");
         try {
             for (i = 0; i < layers.length; i++) {
                 try {
                     var src = source(layers[i]);
                     var varies = src.numKeys > 0 || src.expressionEnabled;
-                    batch = keep.value ? preserveSplit(comp, layers[i], mode) : split(comp, layers[i], mode);
+                    batch = keep.value ? preserveSplit(comp, layers[i], mode, notes) : split(comp, layers[i], mode);
                     if (batch.length && varies) dynamic = true;
                     if (!batch.length) skipped++;
                     for (j = 0; j < batch.length; j++) created.push(batch[j]);
@@ -360,7 +396,11 @@
             result += " " + errors.length + " 个未拆分。";
             message(result + "\n" + errors[0]);
             status.helpTip = result + "\n" + errors.join("\n");
-        } else message(result + (dynamic ? (keep.value ? "\n拆分范围按当前帧确定。" : "\n源文本已取当前帧。") : ""));
+        } else {
+            if (notes.manualLines) result += "\n旧版段落文本：本次按手动换行分组。";
+            else if (dynamic) result += keep.value ? "\n拆分范围按当前帧确定。" : "\n源文本已取当前帧。";
+            message(result);
+        }
     }
     byCharacter.onClick = function () { run(0); };
     byWord.onClick = function () { run(1); };

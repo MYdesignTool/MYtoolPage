@@ -67,17 +67,18 @@
     <div><p class="eyebrow muted">SCRIPT LIBRARY / JSX</p><h2 id="scripts-title">AE 小脚本</h2></div>
     <p class="catalog-note">单文件脚本，直接下载，无需前往发布页。</p>
   </header>
-  <div class="grid">
-    <article class="tool">
-      <div class="tool-top">
-        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4m-4 8h4m10-8h4m-4 8h4M12 4v2m0 5v2m0 5v2"/></svg></div>
-        <span class="pill">JSX</span>
+  <div class="script-list">
+    <article class="script-row">
+      <div class="script-info">
+        <h3>AE 文字拆分 <span class="script-format">JSX</span></h3>
+        <p>按字、词或行拆分文本层，默认保留逐字动画。<span class="script-version">AE 2023+</span></p>
       </div>
-      <p class="category">文字工具</p><h3>AE 文字拆分</h3>
-      <p class="desc">把选中的文本层按字、词或行拆成独立图层，保留原层。默认保留逐字动画所需的完整源文本。</p>
-      <p class="platform">ScriptUI 面板 · 自动换行建议 AE 24.3+</p>
-      <div class="actions"><a class="button" href="./scripts/AE_Text_Split.jsx" download="AE_Text_Split.jsx">下载 JSX <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m-3-3 3 3 3-3M3 13h10"/></svg></a></div>
-      <p class="script-help">临时使用：文件 → 脚本 → 运行脚本文件。需停靠时，放入 <code>Scripts/ScriptUI Panels</code> 后重启 AE，从「窗口」打开。</p>
+      <a class="button script-download" href="./scripts/AE_Text_Split.jsx" download="AE_Text_Split.jsx">下载 JSX</a>
+      <details class="script-help">
+        <summary>用法与兼容性</summary>
+        <p>AE 里用「文件 → 脚本 → 运行脚本文件」。需停靠时，把文件放进 <code>Scripts/ScriptUI Panels</code>，重启 AE 后从「窗口」打开。</p>
+        <p>AE 23.x–24.2 的段落文本请勾选「保留完整文字动画」；有空行或无法确定视觉行时，按手动换行分组。AE 24.3+ 使用原生排版范围。</p>
+      </details>
     </article>
   </div>
 </section>

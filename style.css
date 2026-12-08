@@ -9,5 +9,12 @@
 @media(max-width:730px){.wrap{width:calc(100% - 36px)}.top{height:65px}.top nav{gap:16px}.hero{grid-template-columns:1fr;gap:24px;padding-block:32px 25px}.hero h1{font-size:clamp(2.75rem,11vw,4.2rem)}.hero-art{aspect-ratio:1.75}.catalog{padding-block:30px 36px}.catalog-head{align-items:start;flex-direction:column;gap:8px}.grid{grid-template-columns:1fr;gap:13px}.tool{padding:19px}.footer{flex-wrap:wrap}}
 @media(max-width:355px){.top nav{gap:10px}.brand{gap:6px;font-size:14px}.top nav{font-size:.79rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-.scripts{border-top:1px solid var(--line)}.script-help{margin-top:14px;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
+.scripts{border-top:1px solid var(--line);padding-block:32px 40px}
+.script-list{display:grid;gap:8px}
+.script-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.script-info{min-width:0}.script-info h3{font-size:1rem;line-height:1.35}.script-info p,.script-help{color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
+.script-format,.script-version{display:inline-block;margin-left:.48rem;white-space:nowrap;font:600 .71rem/1.4 ui-monospace,Consolas,monospace;color:var(--lilac)}.script-format{border:1px solid var(--line);border-radius:4px;padding:1px 4px;vertical-align:1px}
+.script-download{grid-column:2;grid-row:1;white-space:nowrap;padding-inline:12px;font-size:.82rem}
+.script-help{grid-column:1/-1;grid-row:2}.script-help[open]{padding-top:3px}.script-help p{margin-top:5px}.script-help summary{cursor:pointer;width:fit-content}.script-help summary:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+@media(max-width:530px){.scripts{padding-block:24px 32px}.script-row{padding:10px;column-gap:9px}.script-download{padding-inline:8px}.script-version{margin-left:0;display:block}.script-info h3{font-size:.92rem}}
 @media(max-width:390px){.top nav{gap:9px;font-size:.79rem}.top nav svg{display:none}}
