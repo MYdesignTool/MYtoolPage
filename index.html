@@ -9,6 +9,7 @@
 <title>MYdesignTool · After Effects 工具集</title>
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./assets/script-shelf-v1.css">
 </head>
 <body>
 <a class="skip" href="#tools">跳到工具列表</a>
@@ -62,25 +63,37 @@
     </article>
   </div>
 </section>
-<section class="catalog scripts" id="scripts" aria-labelledby="scripts-title">
+<section class="catalog script-shelf" id="scripts" aria-labelledby="scripts-title">
   <header class="catalog-head">
-    <div><p class="eyebrow muted">SCRIPT LIBRARY / JSX</p><h2 id="scripts-title">AE 小脚本</h2></div>
-    <p class="catalog-note">单文件脚本，直接下载，无需前往发布页。</p>
+    <div><p class="eyebrow shelf-kicker"><span aria-hidden="true"></span>SCRIPT LIBRARY / JSX</p><h2 id="scripts-title">AE 小脚本</h2></div>
+    <p class="catalog-note">轻量工具，单文件直下。</p>
   </header>
-  <div class="script-list">
-    <article class="script-row">
-      <div class="script-info">
-        <h3>AE 文字拆分 <span class="script-format">JSX</span></h3>
-        <p>按字、词或行拆分文本层，默认保留逐字动画。<span class="script-version">AE 2023+</span></p>
+  <div class="shelf-list">
+    <article class="shelf-item">
+      <div class="shelf-icon" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m4 19 4.5-10L13 19m-7.4-3.3h5.8M16 5v2m0 4v2m0 4v2m0 4v.1M20 10h4m-4 4h4m-4 4h3"/></svg>
       </div>
-      <a class="button script-download" href="./scripts/AE_Text_Split.jsx" download="AE_Text_Split.jsx">下载 JSX</a>
-      <details class="script-help">
-        <summary>用法与兼容性</summary>
-        <p>AE 里用「文件 → 脚本 → 运行脚本文件」。需停靠时，把文件放进 <code>Scripts/ScriptUI Panels</code>，重启 AE 后从「窗口」打开。</p>
-        <p>AE 23.x–24.2 的段落文本请勾选「保留完整文字动画」；有空行或无法确定视觉行时，按手动换行分组。AE 24.3+ 使用原生排版范围。</p>
-      </details>
+      <div class="shelf-copy">
+        <h3>AE 文字拆分</h3>
+        <p>按字、词或行拆分文本层，默认保留逐字动画。</p>
+      </div>
+      <div class="shelf-actions">
+        <span class="shelf-version">AE 2023+</span>
+        <a class="button shelf-download" href="./scripts/AE_Text_Split.jsx" download="AE_Text_Split.jsx" aria-label="下载 AE 文字拆分 JSX"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9m-3.5-3.5L10 12l3.5-3.5M4.5 13.5v3h11v-3"/></svg>下载 JSX</a>
+      </div>
     </article>
   </div>
+  <aside class="shelf-guide" aria-labelledby="shelf-guide-title">
+    <h3 id="shelf-guide-title"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M10 9v4m0-6h.01"/></svg>脚本怎么用</h3>
+    <div class="shelf-guide-grid">
+      <p><strong>临时运行</strong> AE → 文件 → 脚本 → 运行脚本文件。</p>
+      <p><strong>停靠到工作区</strong> 支持面板的脚本放进 <code>Scripts/ScriptUI Panels</code>；重启 AE，从「窗口」打开。</p>
+    </div>
+    <details class="shelf-compat">
+      <summary>文字拆分 · 旧版 AE 兼容说明</summary>
+      <p>AE 23.x–24.2 的段落文本需勾选「保留完整文字动画」；有空行或无法确定视觉行时，按手动换行分组。AE 24.3+ 使用原生排版范围。</p>
+    </details>
+  </aside>
 </section>
 </main>
 <footer class="wrap footer"><span>MYdesignTool <span class="dot">·</span> After Effects 工具集</span><a href="https://github.com/MYdesignTool/MYtoolPage">本站源码 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.13em"><path d="M3.5 12.5 12.5 3.5m-6 0h6v6"/></svg></a></footer>

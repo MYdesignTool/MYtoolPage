@@ -1,0 +1,49 @@
+/* Standalone so a cached site stylesheet cannot leave script entries unstyled. */
+.script-shelf {border-top:1px solid var(--line);padding-block:34px 44px}
+.script-shelf .catalog-head {margin-bottom:18px}
+.shelf-kicker {color:#c9b8ed}
+.shelf-kicker span {width:5px;height:5px;margin-right:8px}
+.shelf-list {display:grid;gap:9px}
+.shelf-item {
+  --shelf-accent:#e0d2ff;
+  display:grid;grid-template-columns:48px minmax(0,1fr) auto;
+  column-gap:15px;align-items:center;
+  padding:13px 16px;border:1px solid #494052;border-radius:13px;
+  background:radial-gradient(ellipse at 0 0,#2f2543 0%,transparent 39%),linear-gradient(110deg,#201b2b,#181920 66%);
+  box-shadow:inset 0 1px 0 #ffffff0c;
+  transition:border-color .18s,box-shadow .18s
+}
+.shelf-item:hover,.shelf-item:focus-within {border-color:#756589;box-shadow:inset 0 1px 0 #ffffff13,0 3px 16px #0b081326}
+.shelf-icon {grid-row:1;display:grid;place-items:center;width:48px;height:48px;border:1px solid #dbbfff40;border-radius:11px;background:linear-gradient(145deg,#c4a0ff29,#9d77db0b);color:#e5d4ff}
+.shelf-icon svg {width:27px;height:27px}
+.shelf-copy {min-width:0}
+.shelf-copy h3 {font-size:1.02rem;line-height:1.3;letter-spacing:.015em;color:#f8f3ff}
+.shelf-copy p {margin-top:3px;font-size:.84rem;line-height:1.48;color:#c9c2d5;overflow-wrap:anywhere}
+.shelf-actions {display:flex;align-items:center;gap:13px;grid-column:3;grid-row:1}
+.shelf-version {display:inline-flex;white-space:nowrap;align-items:center;border:1px solid #cdb1ff39;border-radius:99px;background:#d8c0ff0f;color:#d6c4ef;padding:3px 8px;font:600 .7rem/1.35 ui-monospace,Consolas,monospace;letter-spacing:.035em}
+.shelf-download {display:inline-flex;gap:7px;min-height:44px;padding-inline:13px;background:linear-gradient(145deg,#eee4ff,#c7b3fa);color:#211632;font-size:.82rem;white-space:nowrap;box-shadow:inset 0 1px 0 #ffffff75}
+.shelf-download svg {width:17px;height:17px;flex:none}
+.shelf-guide {margin-top:13px;padding:12px 14px;border-left:2px solid #a889df8a;border-radius:0 8px 8px 0;background:linear-gradient(90deg,#211b2d,#191921 63%);color:#c9c1d4}
+.shelf-guide h3 {display:flex;align-items:center;gap:7px;margin-bottom:5px;color:#e8daf9;font-size:.83rem;font-weight:680}
+.shelf-guide h3 svg {width:16px;height:16px;flex:none;color:#c8afea}
+.shelf-guide-grid {display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:5px 15px;font-size:.78rem;line-height:1.6}
+.shelf-guide-grid p {overflow-wrap:anywhere}
+.shelf-guide-grid strong {margin-right:.35rem;color:#e3d6f2;font-weight:650}
+.shelf-guide code {color:#d9c4f5}
+.shelf-compat {margin-top:6px;font-size:.74rem;color:#cbb5e7}
+.shelf-compat summary {cursor:pointer;width:fit-content}
+.shelf-compat p {margin-top:4px;color:#c9c1d4;max-width:68ch}
+@media(max-width:625px) {
+  .script-shelf {padding-block:26px 32px}
+  .shelf-guide-grid {grid-template-columns:1fr}
+  .shelf-item {grid-template-columns:36px minmax(0,1fr) auto;column-gap:9px;padding:10px}
+  .shelf-icon {width:36px;height:36px;border-radius:8px}
+  .shelf-icon svg {width:22px;height:22px}
+  .shelf-copy h3 {font-size:.93rem}
+  .shelf-copy p {font-size:.78rem}
+  .shelf-actions {flex-direction:column;align-items:stretch;justify-content:center;gap:3px}
+  .shelf-version {align-self:center;font-size:.64rem;padding:2px 6px}
+  .shelf-download {padding-inline:7px;font-size:.74rem;gap:4px}
+  .shelf-download svg {width:13px;height:13px}
+}
+@media(max-width:350px) {.shelf-item {column-gap:7px}.shelf-icon {width:32px;height:32px}}
